@@ -35,6 +35,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Initialize database on startup
+@app.on_event("startup")
+async def startup_event():
+    """Initialize database tables on startup"""
+    from database.models import init_db
+    try:
+        init_db()
+        print("✅ Database initialized on startup")
+    except Exception as e:
+        print(f"⚠️  Database initialization error: {str(e)}")
+
 # Pydantic Models
 class LocationRequest(BaseModel):
     """Request model for location data"""
