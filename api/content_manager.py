@@ -69,12 +69,14 @@ class ContentManager:
             Content ID (vector ID)
         """
 
-        # Generate content ID from title and content
-        content_text = content.get('title', '') + ' ' + content.get('content', '')
-        content_id = self._generate_content_id(content_text)
+        # Generate content ID from title and content (for uniqueness)
+        full_text = content.get('title', '') + ' ' + content.get('content', '')
+        content_id = self._generate_content_id(full_text)
 
-        # Generate embedding
-        embedding = self.encoder.encode(content_text).tolist()
+        # Generate embedding from TITLE ONLY (for better semantic matching)
+        # Using just the title creates focused embeddings that match search queries better
+        embedding_text = content.get('title', '')
+        embedding = self.encoder.encode(embedding_text).tolist()
 
         # Prepare metadata
         metadata = {
