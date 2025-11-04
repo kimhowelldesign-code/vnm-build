@@ -107,20 +107,25 @@ class VectorSearcher:
         Args:
             location: Location dictionary
             section: Content section
-            category: Optional category
+            category: Optional keyword/topic (prioritized when provided)
 
         Returns:
             Query string for embedding
         """
 
-        # Get climate zone for state
+        # If category (keyword) is provided, use it as the primary search term
+        # This matches against title-only embeddings better
+        if category:
+            # Use keyword as primary query for better title matching
+            return category
+
+        # If no keyword, fall back to section-based search
         state = location.get('state', '')
         climate = self.CLIMATE_ZONES.get(state, 'temperate')
 
         # Build query parts
         query_parts = [
             section,
-            category or '',
             climate,
             f"{location.get('city')} {location.get('state')}"
         ]
