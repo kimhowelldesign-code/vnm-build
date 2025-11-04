@@ -151,13 +151,13 @@ class VectorSearcher:
         try:
             # Build filter
             filter_dict = {}
-            if category:
-                filter_dict['category'] = category
+            # Note: category is the keyword, not the WP category, so don't filter by it
+            # The semantic search will handle keyword matching via embeddings
 
             # Query Pinecone
             results = self.index.query(
                 vector=query_embedding,
-                filter=filter_dict if filter_dict else None,
+                filter=None,  # Don't filter - let vector similarity do the work
                 top_k=limit,
                 include_metadata=True
             )
