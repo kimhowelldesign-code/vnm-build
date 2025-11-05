@@ -180,7 +180,7 @@ class VectorSearcher:
                 if post_id is not None:
                     post_id = int(post_id)
 
-                formatted_results.append({
+                result_dict = {
                     'content_id': match.id,
                     'post_id': post_id,  # WordPress post ID for retrieval
                     'similarity': match.score,
@@ -188,8 +188,12 @@ class VectorSearcher:
                     'category': match.metadata.get('category'),
                     'cities_used': match.metadata.get('cities_used', []),
                     'climate_zones': match.metadata.get('climate_zones', [])
-                })
+                }
+                print(f"   Result dict post_id: {result_dict['post_id']} (type: {type(result_dict['post_id'])})")
+                formatted_results.append(result_dict)
 
+            print(f"🔍 DEBUG - Returning {len(formatted_results)} results")
+            print(f"   First result post_id: {formatted_results[0]['post_id'] if formatted_results else 'N/A'}")
             return formatted_results
 
         except Exception as e:
