@@ -172,6 +172,7 @@ class VectorSearcher:
             for match in results.matches:
                 formatted_results.append({
                     'content_id': match.id,
+                    'post_id': match.metadata.get('post_id'),  # WordPress post ID for retrieval
                     'similarity': match.score,
                     'title': match.metadata.get('title'),
                     'category': match.metadata.get('category'),
