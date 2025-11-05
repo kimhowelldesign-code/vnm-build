@@ -170,6 +170,11 @@ class VectorSearcher:
             # Format results
             formatted_results = []
             for match in results.matches:
+                # Debug: Print metadata to see what Pinecone has
+                print(f"🔍 DEBUG - Pinecone metadata for {match.id}:")
+                print(f"   Available keys: {list(match.metadata.keys())}")
+                print(f"   post_id value: {match.metadata.get('post_id')}")
+
                 formatted_results.append({
                     'content_id': match.id,
                     'post_id': match.metadata.get('post_id'),  # WordPress post ID for retrieval
