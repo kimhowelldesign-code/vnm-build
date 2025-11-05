@@ -269,6 +269,7 @@ async def search_content(request: ContentSearchRequest):
         formatted_results = [
             ContentSearchResult(
                 content_id=r['content_id'],
+                post_id=r.get('post_id'),  # WordPress post ID for retrieval
                 similarity=r['similarity'],
                 title=r.get('title'),
                 category=r.get('category'),
