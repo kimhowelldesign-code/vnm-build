@@ -79,6 +79,7 @@ class ContentManager:
         embedding = self.encoder.encode(embedding_text).tolist()
 
         # Prepare metadata
+        post_id = content.get('post_id')
         metadata = {
             'title': content['title'],
             'category': content.get('category', 'general'),
@@ -86,8 +87,13 @@ class ContentManager:
             'cities_used': content.get('cities_used', []),
             'created_at': datetime.utcnow().isoformat(),
             'source': 'vetnearme',
-            'post_id': content.get('post_id')
+            'post_id': float(post_id) if post_id is not None else None  # Convert to float for Pinecone
         }
+
+        # Debug logging
+        print(f"🔍 DEBUG - Storing metadata for {content_id}:")
+        print(f"   post_id from content: {content.get('post_id')} (type: {type(content.get('post_id'))})")
+        print(f"   post_id in metadata: {metadata.get('post_id')} (type: {type(metadata.get('post_id'))})")
 
         # Store in Pinecone if available
         if self.pinecone_available and self.index:
