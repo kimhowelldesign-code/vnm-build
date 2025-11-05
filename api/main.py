@@ -121,6 +121,7 @@ class LocationProfileResponse(BaseModel):
 class ContentSearchResult(BaseModel):
     """Individual search result"""
     content_id: str
+    post_id: Optional[int] = Field(None, description="WordPress post ID")
     similarity: float
     title: Optional[str]
     category: Optional[str]

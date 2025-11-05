@@ -175,9 +175,14 @@ class VectorSearcher:
                 print(f"   Available keys: {list(match.metadata.keys())}")
                 print(f"   post_id value: {match.metadata.get('post_id')}")
 
+                # Convert post_id from float back to int
+                post_id = match.metadata.get('post_id')
+                if post_id is not None:
+                    post_id = int(post_id)
+
                 formatted_results.append({
                     'content_id': match.id,
-                    'post_id': match.metadata.get('post_id'),  # WordPress post ID for retrieval
+                    'post_id': post_id,  # WordPress post ID for retrieval
                     'similarity': match.score,
                     'title': match.metadata.get('title'),
                     'category': match.metadata.get('category'),
