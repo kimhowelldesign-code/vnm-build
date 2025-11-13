@@ -255,7 +255,7 @@ async def search_content(request: ContentSearchRequest):
         if results and len(results) > 0:
             top_score = results[0]['similarity']
 
-            if top_score > 0.85:
+            if top_score > 0.72:
                 strategy = "reuse_existing"
                 recommendation = f"High similarity ({top_score:.1%}). Reuse existing content with minimal changes."
             elif top_score > 0.60:
